@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795193151987,
+      "tag": "0000_streaming_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795193379573,
+      "tag": "0001_seed_reelscine_catalog",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,662 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.18"
+  }
+  public: {
+    Tables: {
+      api_errors: {
+        Row: {
+          created_at: string
+          endpoint: string | null
+          id: string
+          message: string
+          source: string
+          status_code: number | null
+        }
+        Insert: {
+          created_at?: string
+          endpoint?: string | null
+          id?: string
+          message: string
+          source: string
+          status_code?: number | null
+        }
+        Update: {
+          created_at?: string
+          endpoint?: string | null
+          id?: string
+          message?: string
+          source?: string
+          status_code?: number | null
+        }
+        Relationships: []
+      }
+      categories: {
+        Row: {
+          created_at: string
+          id: string
+          image_url: string | null
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      episodes: {
+        Row: {
+          bunny_library_id: string | null
+          bunny_video_id: string | null
+          created_at: string
+          duration_seconds: number | null
+          id: string
+          is_playable: boolean
+          kind: string
+          name: string | null
+          number: number
+          reelshort_chapter_id: string | null
+          source_type: string
+          thumbnail_url: string | null
+          title_id: string
+        }
+        Insert: {
+          bunny_library_id?: string | null
+          bunny_video_id?: string | null
+          created_at?: string
+          duration_seconds?: number | null
+          id?: string
+          is_playable?: boolean
+          kind?: string
+          name?: string | null
+          number: number
+          reelshort_chapter_id?: string | null
+          source_type: string
+          thumbnail_url?: string | null
+          title_id: string
+        }
+        Update: {
+          bunny_library_id?: string | null
+          bunny_video_id?: string | null
+          created_at?: string
+          duration_seconds?: number | null
+          id?: string
+          is_playable?: boolean
+          kind?: string
+          name?: string | null
+          number?: number
+          reelshort_chapter_id?: string | null
+          source_type?: string
+          thumbnail_url?: string | null
+          title_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "episodes_title_id_fkey"
+            columns: ["title_id"]
+            isOneToOne: false
+            referencedRelation: "titles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      integration_state: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          created_at: string
+          current_period_end: string | null
+          id: string
+          plan: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          current_period_end?: string | null
+          id?: string
+          plan?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          current_period_end?: string | null
+          id?: string
+          plan?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      sync_logs: {
+        Row: {
+          finished_at: string | null
+          id: string
+          message: string | null
+          report: Json
+          source: string
+          started_at: string
+          status: string
+          triggered_by: string | null
+        }
+        Insert: {
+          finished_at?: string | null
+          id?: string
+          message?: string | null
+          report?: Json
+          source: string
+          started_at?: string
+          status?: string
+          triggered_by?: string | null
+        }
+        Update: {
+          finished_at?: string | null
+          id?: string
+          message?: string | null
+          report?: Json
+          source?: string
+          started_at?: string
+          status?: string
+          triggered_by?: string | null
+        }
+        Relationships: []
+      }
+      title_categories: {
+        Row: {
+          category_id: string
+          position: number
+          title_id: string
+        }
+        Insert: {
+          category_id: string
+          position?: number
+          title_id: string
+        }
+        Update: {
+          category_id?: string
+          position?: number
+          title_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "title_categories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "title_categories_title_id_fkey"
+            columns: ["title_id"]
+            isOneToOne: false
+            referencedRelation: "titles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      title_likes: {
+        Row: {
+          created_at: string
+          title_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          title_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          title_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "title_likes_title_id_fkey"
+            columns: ["title_id"]
+            isOneToOne: false
+            referencedRelation: "titles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      title_source_map: {
+        Row: {
+          categories: string[]
+          cover_url: string | null
+          description: string | null
+          episode_count: number | null
+          episodes: Json
+          id: string
+          last_checked_at: string | null
+          last_error: string | null
+          match_score: number | null
+          reelscine_slug: string
+          reelscine_title_id: string | null
+          reelshort_book_id: string | null
+          reelshort_slug: string | null
+          status: string
+          title: string
+          title_id: string
+          updated_at: string
+        }
+        Insert: {
+          categories?: string[]
+          cover_url?: string | null
+          description?: string | null
+          episode_count?: number | null
+          episodes?: Json
+          id?: string
+          last_checked_at?: string | null
+          last_error?: string | null
+          match_score?: number | null
+          reelscine_slug: string
+          reelscine_title_id?: string | null
+          reelshort_book_id?: string | null
+          reelshort_slug?: string | null
+          status?: string
+          title: string
+          title_id: string
+          updated_at?: string
+        }
+        Update: {
+          categories?: string[]
+          cover_url?: string | null
+          description?: string | null
+          episode_count?: number | null
+          episodes?: Json
+          id?: string
+          last_checked_at?: string | null
+          last_error?: string | null
+          match_score?: number | null
+          reelscine_slug?: string
+          reelscine_title_id?: string | null
+          reelshort_book_id?: string | null
+          reelshort_slug?: string | null
+          status?: string
+          title?: string
+          title_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "title_source_map_title_id_fkey"
+            columns: ["title_id"]
+            isOneToOne: true
+            referencedRelation: "titles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      titles: {
+        Row: {
+          banner_url: string | null
+          content_type: string
+          created_at: string
+          description: string | null
+          description_source: string
+          episode_count: number | null
+          genres: string[]
+          hero_rank: number | null
+          id: string
+          is_active: boolean
+          orientation: string
+          popularity_rank: number | null
+          poster_url: string | null
+          published_at: string | null
+          reelscine_id: string | null
+          reelshort_book_id: string | null
+          reelshort_read_count: number | null
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          banner_url?: string | null
+          content_type?: string
+          created_at?: string
+          description?: string | null
+          description_source?: string
+          episode_count?: number | null
+          genres?: string[]
+          hero_rank?: number | null
+          id?: string
+          is_active?: boolean
+          orientation?: string
+          popularity_rank?: number | null
+          poster_url?: string | null
+          published_at?: string | null
+          reelscine_id?: string | null
+          reelshort_book_id?: string | null
+          reelshort_read_count?: number | null
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          banner_url?: string | null
+          content_type?: string
+          created_at?: string
+          description?: string | null
+          description_source?: string
+          episode_count?: number | null
+          genres?: string[]
+          hero_rank?: number | null
+          id?: string
+          is_active?: boolean
+          orientation?: string
+          popularity_rank?: number | null
+          poster_url?: string | null
+          published_at?: string | null
+          reelscine_id?: string | null
+          reelshort_book_id?: string | null
+          reelshort_read_count?: number | null
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      watch_progress: {
+        Row: {
+          duration_seconds: number | null
+          episode_id: string
+          position_seconds: number
+          title_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          duration_seconds?: number | null
+          episode_id: string
+          position_seconds?: number
+          title_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          duration_seconds?: number | null
+          episode_id?: string
+          position_seconds?: number
+          title_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "watch_progress_episode_id_fkey"
+            columns: ["episode_id"]
+            isOneToOne: false
+            referencedRelation: "episodes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "watch_progress_title_id_fkey"
+            columns: ["title_id"]
+            isOneToOne: false
+            referencedRelation: "titles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      watchlist: {
+        Row: {
+          created_at: string
+          title_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          title_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          title_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "watchlist_title_id_fkey"
+            columns: ["title_id"]
+            isOneToOne: false
+            referencedRelation: "titles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+    }
+    Enums: {
+      app_role: "admin" | "user"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      app_role: ["admin", "user"],
+    },
+  },
+} as const
